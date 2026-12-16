@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>GameBorsa | Oyun İlanları</title>
+<style>
+:root{--bg:#0d0b13;--panel:#171321;--panel2:#211a30;--purple:#9b6cff;--purple2:#713be0;--text:#f7f3ff;--muted:#aaa1bb;--line:#302640}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38205c 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#100d18ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-1px}.logo span{color:var(--purple)}
+nav{display:flex;gap:20px;color:var(--muted);font-size:14px}.navbtn,.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer}
+.hero{padding:62px 0 34px;text-align:center}.eyebrow{color:#c9b2ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:14px auto;max-width:760px;letter-spacing:-2px}
+.grad{background:linear-gradient(90deg,#fff,#bd9bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:600px;margin:0 auto 24px}
+.search{max-width:650px;margin:0 auto;display:flex;background:var(--panel);border:1px solid var(--line);padding:7px;border-radius:14px;gap:8px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px}
+.section{padding:28px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:16px}
+h2{margin:0;font-size:23px;letter-spacing:-.5px}.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{background:linear-gradient(145deg,#211a30,#15111f);border:1px solid var(--line);border-radius:15px;padding:18px;transition:.2s}
+.cat:hover,.listing:hover{transform:translateY(-3px);border-color:#7653a7}.caticon{font-size:25px}.cat strong{display:block;margin-top:8px}.cat small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.listing{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+.art{height:135px;background:linear-gradient(135deg,#35214f,#171321);display:grid;place-items:center;font-size:42px}
+.info{padding:15px}.tag{font-size:11px;color:#d2baff;background:#33234a;padding:5px 8px;border-radius:20px}
+.info h3{font-size:16px;margin:11px 0 4px}.price{font-size:20px;font-weight:850;color:#c6a6ff}.seller{font-size:12px;color:var(--muted);margin-top:8px}
+.notice{background:#171321;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}
+.dialog{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.dialog input,.dialog textarea,.dialog select{width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0f0c16;border:1px solid var(--line);color:white}
+.dialog label{font-size:13px;color:#d8cfe7}.close{float:right;background:none;border:0;color:white;font-size:22px;cursor:pointer}
+@media(max-width:700px){nav{display:none}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.hero{padding:45px 0 24px}.art{height:110px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.navbtn{padding:9px 11px;font-size:12px}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">GAME<span>BORSA</span></a>
+<nav><a href="#kategoriler">Kategoriler</a><a href="#ilanlar">İlanlar</a><a href="#guvenlik">Güvenli kullanım</a></nav>
+<button class="navbtn" onclick="openModal()">+ İlan ver</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">OYUN İLANLARI PLATFORMU</div>
+<h1>Aradığın oyun ilanı <span class="grad">burada.</span></h1>
+<p class="sub">GameBorsa'da oyun ilanlarını keşfet, seçenekleri karşılaştır ve satıcıyla iletişime geç.</p>
+<div class="search"><input id="search" placeholder="Oyun veya ilan ara..." oninput="filterListings()"><button class="primary" onclick="filterListings()">Ara</button></div>
+</section>
+<section class="section" id="kategoriler">
+<div class="sectionhead"><div><h2>Kategoriler</h2><div class="muted">İlgilendiğin oyunu seç</div></div></div>
+<div class="categories">
+<a class="cat" href="#ilanlar" onclick="setSearch('PUBG')"><div class="caticon">🎯</div><strong>PUBG Mobile</strong><small>Oyun ilanları</small></a>
+<a class="cat" href="#ilanlar" onclick="setSearch('Valorant')"><div class="caticon">⚡</div><strong>Valorant</strong><small>Oyun ilanları</small></a>
+<a class="cat" href="#ilanlar" onclick="setSearch('Roblox')"><div class="caticon">🧱</div><strong>Roblox</strong><small>Oyun ilanları</small></a>
+<a class="cat" href="#ilanlar" onclick="setSearch('Diğer')"><div class="caticon">🎮</div><strong>Diğer oyunlar</strong><small>Oyun ilanları</small></a>
+</div>
+</section>
+<section class="section" id="ilanlar">
+<div class="sectionhead"><div><h2>Örnek ilanlar</h2><div class="muted">Tasarımı göstermek için eklenmiş örnek içerikler</div></div></div>
+<div class="cards" id="cards">
+<article class="listing" data-search="PUBG Mobile"><div class="art">🎯</div><div class="info"><span class="tag">PUBG Mobile</span><h3>PUBG Mobile ilanı</h3><div class="price">₺ —</div><div class="seller">Örnek ilan · Gerçek satış değildir</div></div></article>
+<article class="listing" data-search="Valorant"><div class="art">⚡</div><div class="info"><span class="tag">Valorant</span><h3>Valorant ilanı</h3><div class="price">₺ —</div><div class="seller">Örnek ilan · Gerçek satış değildir</div></div></article>
+<article class="listing" data-search="Roblox"><div class="art">🧱</div><div class="info"><span class="tag">Roblox</span><h3>Roblox ilanı</h3><div class="price">₺ —</div><div class="seller">Örnek ilan · Gerçek satış değildir</div></div></article>
+</div>
+<p class="muted" id="empty" style="display:none">Aramana uygun ilan bulunamadı.</p>
+</section>
+<section class="section" id="guvenlik">
+<div class="notice"><strong style="color:#eee">Güvenli kullanım notu</strong><br>Bu sürüm yalnızca tasarım demosudur. Ödeme almaz, hesap bilgisi toplamaz ve ilanları sunucuya kaydetmez. Şifre, e-posta kodu veya kurtarma bilgilerini hiçbir zaman ilan açıklamasına yazmayın. Oyunların hesap devri kurallarını kontrol edin; sahte veya izinsiz ilanları yayınlamayın.</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 GameBorsa · Bağımsız ilan platformu taslağı. GameBorsa, oyun yayıncılarıyla bağlantılı değildir.</div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog">
+<button class="close" onclick="closeModal()">×</button><h2>İlan başvurusu</h2>
+<p class="muted">Bu demo formu gerçek ilan göndermez. Yayına almadan önce güvenli bir form/back-end kurulmalıdır.</p>
+<label>İlan başlığı</label><input placeholder="Örn. Oyun ilanı">
+<label>Oyun kategorisi</label><select><option>PUBG Mobile</option><option>Valorant</option><option>Roblox</option><option>Diğer</option></select>
+<label>Açıklama</label><textarea rows="3" placeholder="İlanını kısaca açıkla"></textarea>
+<button class="primary" style="width:100%" onclick="alert('Bu demo formu henüz gönderim yapmıyor.');">Başvuru önizlemesi</button>
+</div></div>
+<script>
+function filterListings(){const q=document.getElementById('search').value.toLocaleLowerCase('tr');let n=0;document.querySelectorAll('.listing').forEach(x=>{const ok=x.dataset.search.toLocaleLowerCase('tr').includes(q);x.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+function setSearch(v){document.getElementById('search').value=v;filterListings()}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+</script>
+</body></html>
